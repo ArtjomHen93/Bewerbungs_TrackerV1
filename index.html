@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bewerbungen</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <main class="shell">
+
+    <header class="topbar">
+      <div>
+        <h1 class="brand">Bewerbungen</h1>
+        <p class="brand-sub">Persönliche Übersicht &middot; Daten bleiben lokal</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnImport" class="btn btn-ghost">Öffnen</button>
+        <input id="dateiInput" type="file" accept=".csv,text/csv" class="d-none">
+        <button id="btnDateiNeu" class="btn btn-ghost">Neue Datei</button>
+        <button id="btnNeu" class="btn btn-primary">Neue Bewerbung</button>
+      </div>
+    </header>
+
+    <!-- Kennzahlen -->
+    <section class="kpis">
+      <div class="kpi">
+        <span class="kpi-label">Gesamt</span>
+        <span id="gesamt" class="kpi-value">0</span>
+      </div>
+      <div id="statusZaehler" class="chips"></div>
+    </section>
+
+    <!-- Verknüpfte Datei -->
+    <div class="filebar">
+      <span id="dateiStatus" class="filebar-status"></span>
+      <button id="btnDateiWieder" class="btn btn-sm btn-warning d-none">Verknüpfung aktivieren</button>
+      <button id="btnDateiOeffnen" class="btn btn-sm btn-link filebar-link">Datei verknüpfen</button>
+    </div>
+
+    <div id="beispielBanner" class="notice d-none">
+      <span><strong>Beispielmodus.</strong> Erfundene Daten, werden nicht gespeichert. Deine echten Bewerbungen bleiben unverändert.</span>
+      <button id="btnBeispielEnde" class="btn btn-sm btn-ghost">Beenden</button>
+    </div>
+
+    <div id="meldung" class="alert d-none" role="alert"></div>
+
+    <!-- Suche und Filter -->
+    <section class="toolbar">
+      <input id="suche" type="search" class="form-control" placeholder="Suchen nach Unternehmen, Position, Ansprechpartner, Notizen">
+      <select id="filterStatus" class="form-select" aria-label="Status-Filter">
+        <option value="">Alle Bewerbungen</option>
+      </select>
+      <button id="btnExport" class="btn btn-ghost">Als CSV speichern</button>
+      <button id="btnBeispiel" class="btn btn-ghost">Beispieldaten</button>
+    </section>
+
+    <div class="table-wrap">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th class="col-id">Nr.</th><th>Unternehmen</th><th>Position</th><th>Status</th>
+            <th>Beworben</th><th>Update</th><th>Modell</th>
+            <th>Kontakt</th><th>Notizen</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="tabelle"></tbody>
+      </table>
+      <p id="leer" class="empty d-none"></p>
+    </div>
+  </main>
+
+  <!-- Modal: Neu / Bearbeiten -->
+  <div class="modal fade" id="formModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <form id="form" class="modal-content" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title" id="modalTitel">Neue Bewerbung</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+        </div>
+        <div class="modal-body row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="f_unternehmen">Unternehmen *</label>
+            <input id="f_unternehmen" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="f_position">Position *</label>
+            <input id="f_position" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="f_status">Status *</label>
+            <select id="f_status" class="form-select" required></select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="f_datum_beworben">Beworben am</label>
+            <input id="f_datum_beworben" type="date" class="form-control">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="f_arbeitsmodell">Arbeitsmodell</label>
+            <select id="f_arbeitsmodell" class="form-select"></select>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="f_ansprechpartner">Ansprechpartner</label>
+            <input id="f_ansprechpartner" class="form-control">
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="f_notizen">Notizen</label>
+            <textarea id="f_notizen" class="form-control" rows="4"></textarea>
+          </div>
+          <div id="formFehler" class="text-danger d-none"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Abbrechen</button>
+          <button type="submit" class="btn btn-primary">Speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Löschen bestätigen -->
+  <div class="modal fade" id="loeschModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title">Bewerbung löschen?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+        </div>
+        <div class="modal-body" id="loeschText"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Abbrechen</button>
+          <button type="button" id="btnLoeschenBestaetigen" class="btn btn-danger">Löschen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    Datenschutz: Alle Daten werden ausschließlich lokal in deinem Browser gespeichert. Es wird nichts an einen Server gesendet.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
