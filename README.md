@@ -5,7 +5,7 @@ Reine Frontend-Webanwendung (HTML, Bootstrap 5 per CDN, Vanilla JavaScript) zur 
 <img width="1600" height="844" alt="Bewerbungs_TrackerV1_Beispiel" src="https://github.com/user-attachments/assets/52044c7b-b9eb-45aa-b30c-9dd839448a14" />
 
 ## Nutzung
-1. `index.html` im Browser öffnen.
+1. `index.html` im Browser öffnen. Oder direkt über den Link https://artjomhen93.github.io/Bewerbungs_TrackerV1/
 2. **Neue Datei** erstellt eine leere CSV-Datei, die nur die Kopfzeile enthält. Sie wird direkt mit der App verknüpft und kann sofort in der App bearbeitet werden. Man muss keine CSV mehr von Hand anlegen (nur Chrome/Edge).
 3. **Neue Bewerbung** legt einen Eintrag an. In der Tabelle gibt es pro Zeile **Bearbeiten** und **Löschen** (mit Rückfrage).
 4. **Öffnen** lädt eine vorhandene CSV-Datei. Die Datei wird mit der App verknüpft, und die angezeigten Daten werden durch ihren Inhalt ersetzt. Die bisher geöffnete CSV wird vorher gespeichert und geht nicht verloren:
