@@ -2,6 +2,8 @@
 
 Reine Frontend-Webanwendung (HTML, Bootstrap 5 per CDN, Vanilla JavaScript) zur Verwaltung von Bewerbungen auf Basis von CSV-Dateien. Kein Backend, kein Build-Tool.
 
+<img width="1600" height="844" alt="Bewerbungs_TrackerV1_Beispiel" src="https://github.com/user-attachments/assets/52044c7b-b9eb-45aa-b30c-9dd839448a14" />
+
 ## Nutzung
 1. `index.html` im Browser öffnen.
 2. **Neue Datei** erstellt eine leere CSV-Datei, die nur die Kopfzeile enthält. Sie wird direkt mit der App verknüpft und kann sofort in der App bearbeitet werden. Man muss keine CSV mehr von Hand anlegen (nur Chrome/Edge).
